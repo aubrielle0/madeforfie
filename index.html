@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Made With Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:wght@400;600&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Cormorant Garamond', serif;
+  background: linear-gradient(to bottom, #F6F1EB, #EBD6D1);
+  overflow-x:hidden;
+  color:#5e4b4b;
+}
+
+
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:60px 20px;
+  text-align:center;
+}
+
+.intro h1{
+  font-family:'Playfair Display', serif;
+  font-size:2.3rem;
+  min-height:120px;
+  transition:opacity 0.6s ease;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  background:#D8A7B1;
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:1rem;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#c48c99;
+}
+
+
+.gallery{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 40px;
+}
+
+.photo{
+  margin:120px auto;
+  width:100%;
+  max-width:1000px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:30px;
+  opacity:0;
+  transition:1s ease;
+}
+
+.photo-img img{
+  width:100%;
+  max-width:400px;
+  border-radius:16px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.15);
+  transition:0.4s ease;
+}
+
+.photo-img img:hover{
+  transform:scale(1.05);
+}
+
+.photo-text{
+  max-width:400px;
+  font-size:1.2rem;
+  line-height:1.6;
+}
+
+
+.slide-left{ transform:translateX(-80px); }
+.slide-right{ transform:translateX(80px); }
+
+.show{
+  opacity:1;
+  transform:translateX(0);
+}
+
+
+@media (min-width:992px){
+  .photo{
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    gap:100px;
+  }
+
+  .reverse{
+    flex-direction:row-reverse;
+  }
+
+  .photo-img img{
+    max-width:450px;
+  }
+
+  .photo-text{
+    text-align:left;
+    font-size:1.3rem;
+  }
+}
+
+
+.affirmation h2{
+  font-family:'Allura', cursive;
+  font-size:2.5rem;
+  margin-bottom:30px;
+}
+
+.affirmation p{
+  font-size:1.4rem;
+  margin:12px 0;
+  opacity:0;
+  animation: fadeUp 1.5s ease forwards;
+}
+
+.affirmation p:nth-of-type(1){ animation-delay:0.3s }
+.affirmation p:nth-of-type(2){ animation-delay:0.8s }
+.affirmation p:nth-of-type(3){ animation-delay:1.3s }
+.affirmation p:nth-of-type(4){ animation-delay:1.8s }
+
+
+.closing{
+  background:#D8A7B1;
+  color:white;
+}
+
+.closing h1{
+  font-family:'Playfair Display', serif;
+  font-size:2.3rem;
+  margin-bottom:20px;
+}
+
+.closing p{
+  font-size:1.2rem;
+}
+
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media (min-width:768px){
+  .intro h1{
+    font-size:3rem;
+  }
+}
+
+</style>
+</head>
+<body>
+
+
+<section class="intro">
+  <h1 id="changingText"></h1>
+  <p style="margin: 20px 0; font-size: 25px;">dibaca dulu sampai habis ya (๑ᵔ⤙ᵔ๑)</p>
+  <button onclick="start()">sudah selesai? klik ini</button>
+</section>
+
+
+<section class="gallery">
+
+  <div class="photo slide-left"> 
+    <div class="photo-img">
+      <img src="assets/img/satu.png" alt="">
+    </div>
+    <div class="photo-text">
+      <p>Thank you for being you.</p>
+    </div>
+  </div>
+
+  <div class="photo slide-right reverse">
+    <div class="photo-img">
+      <img src="assets/img/empat.jpeg" alt="">
+    </div>
+    <div class="photo-text">
+      <p>For choosing to stay, even after all these years.</p>
+    </div>
+  </div>
+
+  <div class="photo slide-left">
+    <div class="photo-img">
+      <img src="assets/img/dua.png" alt="">
+    </div>
+    <div class="photo-text">
+      <p>For your constant presence, through every up and down.</p>
+    </div>
+  </div>
+
+  <div class="photo slide-right reverse">
+    <div class="photo-img">
+      <img src="assets/img/lima.jpeg" alt="">
+    </div>
+    <div class="photo-text">
+      <p>Its been more than 10 years, and you are still one of the best parts of my life.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="affirmation">
+  <h2>A Prayer for You</h2>
+  <p>May everything you are hoping for slowly find its way to you.</p>
+  <p>May you always be surrounded by people who truly care about you.</p>
+  <p>And may life be kind to you, just like you have been to others.</p>
+  <p>You deserve all the good things in life and so much more.</p>
+</section>
+
+
+<section class="closing">
+  <h1>Happy Birthday!</h1>
+  <p>Thank you for being born.</p>
+  <p>— From cewek manis nan lucu</p>
+</section>
+
+
+<audio id="bgMusic" loop>
+  <source src="assets/audio/countonme.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+
+const texts = [
+"It is kind of crazy when I think about it.",
+"We have known each other for so long.",
+"And yet, nothing ever feels awkward with you.",
+"It just feels easy.",
+"More than 10 years, and I am still glad it is you."
+];
+
+let index = 0;
+const textElement = document.getElementById("changingText");
+
+function changeText(){
+  textElement.style.opacity = 0;
+  setTimeout(()=>{
+    textElement.innerText = texts[index];
+    textElement.style.opacity = 1;
+    index = (index + 1) % texts.length;
+  },400);
+}
+
+changeText();
+setInterval(changeText, 3500);
+
+
+function start(){
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.4;
+  music.play();
+  window.scrollTo({
+    top: window.innerHeight,
+    behavior:"smooth"
+  });
+}
+
+
+const photos = document.querySelectorAll('.photo');
+
+function checkScroll(){
+  const trigger = window.innerHeight * 0.85;
+
+  photos.forEach(photo=>{
+    if(photo.getBoundingClientRect().top < trigger){
+      photo.classList.add('show');
+    }
+  });
+}
+
+window.addEventListener('scroll', checkScroll);
+
+</script>
+
+</body>
+</html>
